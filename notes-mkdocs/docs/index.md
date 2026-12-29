@@ -1,6 +1,8 @@
 # Welcome!
 
- In this site you will find notes I've taken over the years via Obsidian. I've been trying to keep myself accountable in putting more actions in instead of planning so I hope my notes help someone understand a topic, what I'm capable or just nothing honestly. Enjoy!
+This site breaks down my side projects: the technical details, the design decisions behind them, what broke, and how I fixed it. For my articles, head over to [my blog](https://artistuniverse.tech/).
+
+Related article: [I connected "secure before deploy" to "detect after deploy" on Azure](https://artistuniverse.tech/cybersecurity/2026/11/22/i-connected-secure-before-deploy-to-detect-after-deploy-on-azure.html), about my [Azure AppSec Pipeline](personal_projects/azure_appsec_pipeline.md) project.
 
 !!!quote
     🌱 "In learning, you will teach. In teaching, you will learn." (Phil Collins)

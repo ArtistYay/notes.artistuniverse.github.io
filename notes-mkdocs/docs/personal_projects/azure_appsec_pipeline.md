@@ -1,10 +1,3 @@
----
-tags:
-  - Cybersecurity
-  - Microsoft Azure
-  - DevOps
----
-
 ## Why I Built This
 
 Most companies have CI/CD pipelines and a SIEM, but those two things don't talk to each other. The pipeline knows what got deployed and whether it passed a scan. The SIEM knows something weird happened at runtime. Neither one has the other's context. That gap is what this project tries to close.

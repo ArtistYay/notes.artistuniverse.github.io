@@ -1,10 +1,3 @@
----
-tags:
-  - Computer Programming
-  - Version Control
-  - Python
----
-
 This journal documents errors made, lessons learned, troubleshooting steps taken, and resources used across all completed stages of the CodeCrafters "Build Your Own Git" challenge in Python.
 
 ---
