@@ -36,6 +36,9 @@ theme:
     - search.share
     - search.suggest
 
+# Zensical: keep the look of Material for MkDocs
+  variant: classic
+
   palette:
     # Palette toggle for dark mode
     - scheme: default
