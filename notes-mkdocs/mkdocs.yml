@@ -4,11 +4,12 @@ site_author: Artist
 
 theme: 
   name: material
+  custom_dir: overrides
   language: en
 
   font:
-    text: Roboto
-    code: Roboto
+    text: Nunito
+    code: JetBrains Mono
 
   features:
 # Content
@@ -22,7 +23,7 @@ theme:
 
 # Navigation
     - navigation.footer
-    - navigation.instant # Instant loading 
+#    - navigation.instant # Off: it breaks on links inside drawings, like the planets
 #    - navigation.indexes
     - navigation.sections 
     - navigation.tabs # Top-level sections as tabs
@@ -42,16 +43,16 @@ theme:
   palette:
     # Palette toggle for dark mode
     - scheme: default
-      primary: purple
-      accent: purple
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
 
     # Palette toggle for light mode
     - scheme: slate
-      primary: purple
-      accent: purple
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -109,8 +110,14 @@ plugins:
 # make custom admonitions
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/universe.css
+
+extra_javascript:
+  - javascripts/universe.js
+  - javascripts/zoom.js
 
 extra:
+  homepage: https://artistuniverse.tech # where the logo goes
   generator: true
   social:
     - icon: simple/youtube

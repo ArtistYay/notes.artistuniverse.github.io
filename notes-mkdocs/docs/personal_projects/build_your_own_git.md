@@ -1,3 +1,12 @@
+---
+template: project.html
+planet: git
+heading: CodeCrafters Build your own Git
+tagline: Rebuilding Git in Python, one stage at a time.
+hide:
+  - navigation
+---
+
 This journal documents errors made, lessons learned, troubleshooting steps taken, and resources used across all completed stages of the CodeCrafters "Build Your Own Git" challenge in Python.
 
 ---

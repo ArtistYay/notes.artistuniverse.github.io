@@ -1,4 +1,10 @@
 ---
+template: project.html
+planet: green
+heading: The Inventory Mission
+tagline: A Python script that finds anything public in one Azure resource group and posts it to Discord.
+hide:
+  - navigation
 tags:
   - Microsoft Azure
   - Cybersecurity

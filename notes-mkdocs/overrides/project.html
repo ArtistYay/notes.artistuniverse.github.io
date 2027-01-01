@@ -1,0 +1,17 @@
+{% extends "main.html" %}
+{#- Project pages: the planet and title on top, then the write-up -#}
+{% block tabs %}
+  {{ super() }}
+  {% set planet = page.meta.planet %}
+  <section class="band p-{{ planet }}">
+    <div>
+      <h1>{{ page.meta.heading }}</h1>
+      <p>{{ page.meta.tagline }}</p>
+      {% if "(On Hold)" in page.title %}<span class="status">On hold</span>{% endif %}
+      {% if "(In Progress)" in page.title %}<span class="status">In progress</span>{% endif %}
+    </div>
+    <div class="globe" data-planet="{{ planet }}" aria-hidden="true"></div>
+  </section>
+  {% include "partials/universe.html" %}
+{% endblock %}
+{% block content %}{{ page.content }}{% endblock %}
