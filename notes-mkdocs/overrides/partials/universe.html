@@ -1,6 +1,6 @@
 {#- The planets drawing. "In progress" and "On hold" come from the page names under nav: in mkdocs.yml -#}
 {% set now = namespace(inventory="", shell="") %}
-{% for item in nav %}
+{% for item in nav.items %}
   {% set s = "On hold" if "(On Hold)" in item.title else ("In progress" if "(In Progress)" in item.title else "") %}
   {% if "the_inventory_mission" in (item.url or "") %}{% set now.inventory = s %}{% endif %}
   {% if "build_your_own_shell" in (item.url or "") %}{% set now.shell = s %}{% endif %}
