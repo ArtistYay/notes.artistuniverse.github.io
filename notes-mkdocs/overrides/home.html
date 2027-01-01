@@ -1,0 +1,18 @@
+{% extends "main.html" %}
+{#- Home page: the text from index.md, then the planets, then the song of the month -#}
+{% block tabs %}
+  {{ super() }}
+  <section class="welcome md-typeset">{{ page.content }}</section>
+  <section class="hero" aria-label="Projects">
+    {% include "partials/universe.html" %}
+    <div class="small" id="small"></div>
+  </section>
+{% endblock %}
+{% block content %}{% endblock %}
+{% block footer %}
+  <section class="tune">
+    <button class="vid" type="button" data-song="{{ page.meta.song }}" data-start="{{ page.meta.song_start | int }}" aria-label="Play the song"><svg viewBox="0 0 560 315" stroke="#1f1b12" stroke-width=4><rect x=2 y=2 width=556 height=311 rx=16 fill="#1f1b12"/><circle cx=280 cy=150 r=112 fill="#2f2a1f" stroke="#fff"/><g fill=none stroke="#5a5240" stroke-width=2><circle cx=280 cy=150 r=96 /><circle cx=280 cy=150 r=80 /><circle cx=280 cy=150 r=64 /></g><circle cx=280 cy=150 r=46 fill="#f4b81c" stroke=none /><path d="M268 128 302 150 268 172z" fill="#1f1b12" stroke-linejoin=round /><text x=280 y=294 text-anchor=middle font-family=Nunito font-weight=700 font-size=17 fill="#fff" stroke=none>Press play</text></svg></button>
+    <div><h2>What is Artist listening to?</h2><p>{{ page.meta.quote }}<br>{{ page.meta.quote_by }}</p></div>
+  </section>
+  {{ super() }}
+{% endblock %}

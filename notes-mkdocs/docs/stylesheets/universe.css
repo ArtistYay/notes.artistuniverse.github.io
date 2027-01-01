@@ -1,0 +1,157 @@
+/* ArtistUniverse look: colors, fonts, the planets and the project pages */
+@import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap");
+:root{--ink:#1f1b12;--sun:#f4b81c;--gold:#d4af37;--leaf:#1f7244;--alien:#a78bfa;--sky:#3b82c4;--clay:#ea6a47;--paper:#fff}
+.hero{background:var(--sun);aspect-ratio:1440/940;position:relative;border-bottom:3px solid var(--ink);overflow:hidden}
+.hero svg.big{position:absolute;inset:0;width:100%;height:100%}.small{display:none}
+.tune{background:var(--leaf);color:#fff;padding:72px 56px;display:grid;grid-template-columns:560px 1fr;gap:72px;align-items:center;border-block:3px solid var(--ink)}
+.tune h2{font-size:56px;margin-bottom:22px}
+.tune p{font-size:21px;max-width:560px}
+.vid{display:block}.vid svg{width:100%;height:auto;display:block}.vid .rec{transform-box:fill-box;transform-origin:center}
+.go,.pal{cursor:pointer}.pal{user-select:none}.pal:focus:not(:focus-visible){outline:none}
+.lift{transition:transform .25s}.go:hover .lift,.go:focus-visible .lift{transform:translateY(-14px)}
+.go:hover text.nm{text-decoration:underline}
+.beam{transform-origin:14px -212px;animation:sweep 5s ease-in-out infinite alternate}
+.wave{transform-origin:46px -52px}.pal:hover .wave,.pal.hi .wave{animation:wave .45s ease-in-out 4 alternate}
+.vid:hover .rec{animation:spin 3s linear infinite}
+@keyframes sweep{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}@keyframes wave{to{transform:rotate(14deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1000px){.tune{grid-template-columns:1fr;gap:40px}.tune h2{font-size:44px}}
+@media(max-width:760px){
+.hero{aspect-ratio:auto;padding:36px 20px 28px}
+.hero svg.big{width:0;height:0}.small{display:block}.small svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.tune{padding:48px 20px}.tune h2{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.hero *,.band *,.tune *{animation:none!important;transition:none!important}}
+.band{padding:56px 56px 48px;display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center;border-bottom:3px solid var(--ink)}
+.band h1{font-size:68px}.band p{font-size:23px;font-weight:700;margin-top:20px;max-width:620px}
+.globe svg{display:block;width:100%;height:auto;max-height:360px}.globe text.nm,.globe text.sn{display:none}.globe *{pointer-events:none}
+@media(max-width:1000px){.band{grid-template-columns:1fr 300px;gap:24px;padding:40px 32px}.band h1{font-size:46px}}
+@media(max-width:760px){.band{grid-template-columns:1fr;padding:32px 20px}.band h1{font-size:36px}.band p{font-size:19px}.globe svg{max-height:230px}}
+.hero h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);font-size:1px}.spot:hover .lift,.spot:has(.go:focus-visible) .lift{transform:translateY(-14px)}
+.small svg,.globe svg{overflow:visible}
+.off{position:absolute;width:0;height:0}
+.status{display:inline-block;margin-top:18px;background:var(--ink);color:#fff;font-weight:800;font-size:16px;line-height:1;padding:9px 14px;border-radius:8px}
+.saucer{animation:hover 3.500s ease-in-out infinite alternate}@keyframes hover{to{transform:translateY(-9px)}}
+.hero,.tune,.band{font-family:Nunito,sans-serif;line-height:1.6}
+.band,.band a{color:var(--ink)}.band h1,.tune h2{font-family:"Dela Gothic One",Nunito,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0}.tune h2{margin-bottom:22px}
+.band p,.tune p{margin:0}.band p{margin-top:20px}
+.vid{border:0;padding:0;background:none;width:100%;cursor:pointer}.tune iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+.hero a:focus-visible,.hero [role=button]:focus-visible,.tune button:focus-visible,.band a:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
+/* Header and tabs */
+[data-md-color-scheme=default]{--md-primary-fg-color:#fff;--md-primary-bg-color:#1f1b12;--md-primary-bg-color--light:#5a5750;--md-accent-fg-color:#7a5f0c;--md-typeset-a-color:#7a5f0c;--md-default-bg-color:#fafaf7;--md-code-bg-color:#1f1b12;--md-code-fg-color:#f7f2e4}
+[data-md-color-scheme=slate]{--md-primary-fg-color:#1a1917;--md-primary-bg-color:#f0ede6;--md-primary-bg-color--light:#b0ada6;--md-accent-fg-color:#f4b81c;--md-typeset-a-color:#f4b81c;--md-default-bg-color:#111110;--md-code-bg-color:#1f1b12;--md-code-fg-color:#f7f2e4}
+[data-md-color-scheme]{--md-code-hl-keyword-color:#c4b0ff;--md-code-hl-string-color:#f7c948;--md-code-hl-comment-color:#a8a08c;--md-code-hl-function-color:#8cc4f2;--md-code-hl-number-color:#ff9d7f;--md-code-hl-name-color:#f7f2e4;--md-code-hl-operator-color:#f7f2e4;--md-code-hl-punctuation-color:#f7f2e4;--md-code-hl-variable-color:#f7f2e4;--md-code-hl-constant-color:#c4b0ff;--md-code-hl-special-color:#ff9d7f;--md-code-hl-generic-color:#f7f2e4}
+.md-header__inner,.md-tabs>.md-grid{max-width:none;padding-inline:.8rem}
+.md-header .md-logo{display:flex;align-items:center;gap:.3rem;padding:.2rem .4rem;margin:0}.md-header .md-logo svg{width:2.4rem;height:2.1rem;fill:none}
+.au-logo{font:800 1.1rem/1 Nunito,sans-serif;white-space:nowrap}
+.md-header__title{visibility:hidden}
+.md-tabs{border-bottom:3px solid var(--ink)}.md-tabs__link{font-weight:700;opacity:1;font-size:.72rem}.md-tabs__item--active .md-tabs__link{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:4px;text-underline-offset:7px}
+.md-search__form{background:#f0ede6;border-radius:8px}[data-md-color-scheme=slate] .md-search__form{background:#2e2c28}
+[data-md-color-scheme=default] .md-search__input{color:#1f1b12}[data-md-color-scheme=default] .md-search__input::placeholder,[data-md-color-scheme=default] .md-search__icon{color:#5a5750}
+/* The write-ups */
+.md-typeset{font-size:.88rem;line-height:1.7}
+.md-typeset h2{font-family:"Dela Gothic One",Nunito,sans-serif;font-weight:400;font-size:1.55rem;line-height:1.15;margin-top:1.8em;letter-spacing:-.01em}.md-typeset h2 code{font:inherit;background:none;color:inherit;padding:0}
+.md-typeset h3{font-weight:800;font-size:1.1rem;margin-top:1.4em}.md-typeset h4{font-weight:800;font-size:.95rem;margin-top:1.3em}
+.md-typeset hr{display:none}
+.md-typeset :not(pre)>code{background:#fdf0c8;color:#1f1b12;border-radius:5px}[data-md-color-scheme=slate] .md-typeset :not(pre)>code{background:#37301b;color:#fbe7a8}
+.md-typeset pre>code{border-radius:12px;font-variant-ligatures:none}
+.md-content a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* Project pages use their planet's color, and the contents menu sits on the left */
+.md-container:has(.band) .md-path,.md-container:has(.hero) .md-path,.md-container:has(.band) .md-typeset h1{display:none}
+@media(min-width:60em){.md-container:has(.band) .md-sidebar--secondary{order:0;margin-right:1.5rem}.md-container:has(.band) .md-content{order:1}}
+.md-container:has(.p-azure){--pc:#1d5f9e;--pd:#8cc4f2}.md-container:has(.p-git){--pc:#ad3a18;--pd:#ff9d7f}.md-container:has(.p-green){--pc:#1f7244;--pd:#7cc79b}.md-container:has(.p-pink){--pc:#a83260;--pd:#f3a8c4}
+.md-container:has(.band){--md-typeset-a-color:var(--pc);--md-accent-fg-color:var(--pc)}[data-md-color-scheme=slate] .md-container:has(.band){--md-typeset-a-color:var(--pd);--md-accent-fg-color:var(--pd)}
+.md-nav--secondary .md-nav__link--active{font-weight:800}
+[data-md-color-scheme] .md-typeset h2>code{background:none;color:inherit}
+.md-code__nav{background:none}.md-code__button{color:#b8b19c}.md-code__button:hover{color:#f4b81c}
+.p-azure.band{background:#a9d0f2}.p-git.band{background:#f9b59f}.p-green.band{background:#a5dcbb}.p-pink.band{background:#f9c0d6}
+/* Home text */
+.md-container:has(.hero) .md-content{max-width:46rem;margin:0 auto}.md-container:has(.hero) .md-typeset h1{font-weight:800;color:inherit}
+.md-container:has(.hero) .md-sidebar{display:none}
+@media(max-width:76.2344em){.md-header .md-logo svg{width:2rem;height:1.8rem}.au-logo{font-size:.95rem}.md-container:has(.hero) .md-sidebar--primary{display:block}}
+/* Zoomed out: smaller text and banners on computers, and the whole planets scene fits on one screen. Phones are not affected */
+@media(min-width:761px){
+html{font-size:110%}
+.hero{aspect-ratio:auto;height:min(65.3vw,calc(100vh - 10.1rem));min-height:460px}
+}
+@media(min-width:1001px){
+.band{padding:32px 56px 28px;grid-template-columns:1fr 300px}.band h1{font-size:44px}.band p{font-size:18px;margin-top:12px}
+.globe svg{max-height:230px}.status{font-size:14px;margin-top:14px;padding:7px 12px}
+.tune{padding:44px 56px;grid-template-columns:400px 1fr;gap:56px}.tune h2{font-size:38px;margin-bottom:14px}.tune p{font-size:17px}
+}
+/* Header: bigger text, with the planets link and the logo on the right */
+.au-links{display:flex;align-items:center;gap:1rem;padding:0 .6rem;white-space:nowrap;font-weight:800;font-size:clamp(16px,1.2vw,20px)}.au-links .short{display:none}.au-links .au-logo{font-size:inherit;line-height:inherit}
+.au-links a:not(.md-logo):hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:4px;text-underline-offset:7px}
+.md-header__title{min-width:0}
+@media(min-width:761px){.md-header__inner{min-height:3.1rem}.md-tabs__item{height:2.8rem}.md-tabs__link{font-size:clamp(14px,1.15vw,18px)}}
+@media(max-width:760px){.au-links{gap:.7rem;padding:0;font-size:14px}.au-links .long,.au-links .au-logo{display:none}.au-links .short{display:inline}.md-header__title{margin:0}}
+/* Home page: the intro from index.md sits above the planets */
+.welcome{padding:20px 56px;border-bottom:3px solid var(--ink)}
+.welcome p{max-width:75rem;margin:0}.welcome a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.md-container:has(.welcome) .md-main__inner{margin:0}.md-container:has(.welcome) .md-content{display:none}
+.md-container:has(.welcome) .md-main{flex-grow:0}.welcome~.hero{border-bottom:0;flex:1 0 auto}
+@media(max-width:760px){.welcome{padding:18px 20px}}
+/* Project pages zoomed in: bigger text, wider column and a bigger banner on computers */
+@media(min-width:761px){
+.md-container:has(.band) .md-main__inner{max-width:72rem}
+.md-container:has(.band) .md-typeset{font-size:1.08rem}
+.md-container:has(.band) .md-typeset h2{font-size:1.9rem}.md-container:has(.band) .md-typeset h3{font-size:1.38rem}.md-container:has(.band) .md-typeset h4{font-size:1.18rem}
+.md-container:has(.band) .md-typeset :is(table:not([class]),.admonition,details,.tabbed-labels>label){font-size:.96rem}
+.md-container:has(.band) .md-content__inner>h1+h2,.md-container:has(.band) .md-content__inner>h2:first-child{margin-top:.6em}
+.md-container:has(.band) .md-nav--secondary{font-size:.84rem}.md-container:has(.band) .md-nav--secondary .md-nav{font-size:.94em}
+}
+@media(min-width:60em){.md-container:has(.band) .md-sidebar--secondary{width:14.5rem}.md-container:has(.band) .md-sidebar--secondary .md-sidebar__inner{padding-right:.4rem}}
+@media(min-width:1001px){
+.band{grid-template-columns:1fr 390px;padding:36px 56px 32px}.band h1{font-size:58px}.band p{font-size:22px;max-width:46rem;text-wrap:balance}
+.globe svg{max-height:290px}.status{font-size:16px}
+}
+@media(min-width:1800px){
+.md-container:has(.band) .md-main__inner{max-width:86rem}.md-container:has(.band) .md-typeset{font-size:1.2rem}
+.md-container:has(.band) .md-typeset h2{font-size:2.15rem}.md-container:has(.band) .md-typeset h3{font-size:1.55rem}.md-container:has(.band) .md-typeset h4{font-size:1.32rem}
+.md-container:has(.band) .md-typeset :is(table:not([class]),.admonition,details,.tabbed-labels>label){font-size:1.06rem}
+.md-container:has(.band) .md-nav--secondary{font-size:.92rem}.md-container:has(.band) .md-sidebar--secondary{width:17rem}
+}
+/* Click an image to open it big (javascripts/zoom.js) */
+.zoom-open,.zoom button{border:0;padding:0;margin:0;background:none;font:inherit;cursor:zoom-in}
+.zoom-open{display:block;width:100%}.zoom-open img{display:block;width:100%;height:auto;background:#fff;border:3px solid var(--ink);border-radius:12px;transition:box-shadow .2s}
+.zoom-open:hover img{box-shadow:0 0 0 4px var(--sun)}
+.zoom-open:focus-visible,.zoom button:focus-visible{outline:4px solid var(--sky);outline-offset:4px;border-radius:12px}
+.zoom{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:rgba(20,17,10,.9);overflow:hidden}.zoom::backdrop{background:none}
+.zoom-pane{width:100%;height:100%;overflow:auto;display:flex;overscroll-behavior:contain;cursor:zoom-out}
+.zoom .zoom-pic{margin:auto;flex:none}.zoom-pic img{display:block;width:var(--fit);height:auto;background:#fff;border-radius:8px}
+.zoom.in .zoom-pic{cursor:zoom-out}.zoom.in .zoom-pic img{width:calc(var(--fit)*2.2);max-width:none}
+.zoom .zoom-x{position:absolute;z-index:1;top:14px;right:22px;width:46px;height:46px;border-radius:50%;background:var(--sun);color:var(--ink);font:800 30px/1 Nunito,sans-serif;border:3px solid var(--ink);cursor:pointer}
+.zoom-open{position:relative}.zoom-open::after{content:"Click to enlarge";position:absolute;right:14px;bottom:14px;padding:5px 10px;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:8px;font:500 13px/1.2 "JetBrains Mono",monospace}
+@media(hover:none){.zoom-open::after{content:"Tap to enlarge"}}
+@media print{.zoom-open::after{display:none}}
+@media(max-width:760px){.zoom-open{margin-bottom:26px}.zoom-open::after{right:10px;bottom:-14px;padding:4px 8px;font-size:11px}}
+/* The snail's Zs: each one leaves the snail small, floats up while it grows and sways, then fades. --x, --y and --s bring all three to the same starting spot */
+.zz text{transform-box:fill-box;transform-origin:center;animation:snore 4.8s linear infinite}
+.zz text:nth-child(1){--x:0px;--y:0px;--s:1}
+.zz text:nth-child(2){--x:-18px;--y:36px;--s:.78;animation-delay:-1.6s}
+.zz text:nth-child(3){--x:-38px;--y:80px;--s:.62;animation-delay:-3.2s}
+@keyframes snore{
+0%{opacity:0;transform:translate(var(--x),calc(var(--y) + 8px)) scale(calc(var(--s)*.6))}
+15%{opacity:1}
+30%{transform:translate(calc(var(--x) + 24px),calc(var(--y) - 28px)) scale(calc(var(--s)*1))}
+60%{transform:translate(calc(var(--x) + 18px),calc(var(--y) - 66px)) scale(calc(var(--s)*1.35))}
+75%{opacity:.9}
+100%{opacity:0;transform:translate(calc(var(--x) + 50px),calc(var(--y) - 116px)) scale(calc(var(--s)*1.75))}
+}
+/* The tools go around the blue planet's ring, a quarter lap apart. The steps are points on the ring: left, front, right, back */
+.rider{animation:orbit 16s linear infinite}.r2{animation-delay:-4s}.r3{animation-delay:-8s}.r4{animation-delay:-12s}
+@keyframes orbit{
+0%{transform:translate(-300px,0px) scale(0.900)}2.78%{transform:translate(-295.4px,12.8px) scale(0.917)}5.56%{transform:translate(-281.9px,25.3px) scale(0.934)}8.33%{transform:translate(-259.8px,37px) scale(0.950)}11.11%{transform:translate(-229.8px,47.6px) scale(0.964)}13.89%{transform:translate(-192.8px,56.7px) scale(0.977)}
+16.67%{transform:translate(-150px,64.1px) scale(0.987)}19.44%{transform:translate(-102.6px,69.5px) scale(0.994)}22.22%{transform:translate(-52.1px,72.9px) scale(0.998)}25%{transform:translate(0px,74px) scale(1.000)}27.78%{transform:translate(52.1px,72.9px) scale(0.998)}30.56%{transform:translate(102.6px,69.5px) scale(0.994)}
+33.33%{transform:translate(150px,64.1px) scale(0.987)}36.11%{transform:translate(192.8px,56.7px) scale(0.977)}38.89%{transform:translate(229.8px,47.6px) scale(0.964)}41.67%{transform:translate(259.8px,37px) scale(0.950)}44.44%{transform:translate(281.9px,25.3px) scale(0.934)}47.22%{transform:translate(295.4px,12.8px) scale(0.917)}
+50%{transform:translate(300px,0px) scale(0.900)}52.78%{transform:translate(295.4px,-12.8px) scale(0.883)}55.56%{transform:translate(281.9px,-25.3px) scale(0.866)}58.33%{transform:translate(259.8px,-37px) scale(0.850)}61.11%{transform:translate(229.8px,-47.6px) scale(0.836)}63.89%{transform:translate(192.8px,-56.7px) scale(0.823)}
+66.67%{transform:translate(150px,-64.1px) scale(0.813)}69.44%{transform:translate(102.6px,-69.5px) scale(0.806)}72.22%{transform:translate(52.1px,-72.9px) scale(0.802)}75%{transform:translate(0px,-74px) scale(0.800)}77.78%{transform:translate(-52.1px,-72.9px) scale(0.802)}80.56%{transform:translate(-102.6px,-69.5px) scale(0.806)}
+83.33%{transform:translate(-150px,-64.1px) scale(0.813)}86.11%{transform:translate(-192.8px,-56.7px) scale(0.823)}88.89%{transform:translate(-229.8px,-47.6px) scale(0.836)}91.67%{transform:translate(-259.8px,-37px) scale(0.850)}94.44%{transform:translate(-281.9px,-25.3px) scale(0.866)}97.22%{transform:translate(-295.4px,-12.8px) scale(0.883)}
+100%{transform:translate(-300px,0px) scale(0.900)}
+}
+/* The bones in the red planet: 1, then 2 three seconds later, then 3 (the skull) three seconds after that, then a five second rest */
+.bone{animation:buzz 11s linear infinite}.bone.second{animation-delay:3s}.bone.skull{animation-delay:6s}
+@keyframes buzz{0%,8.4%,100%{transform:none}.7%,2.1%,3.5%,4.9%,6.3%,7.7%{transform:rotate(-1.8deg)}1.4%,2.8%,4.2%,5.6%,7%{transform:rotate(1.8deg)}}
+/* The stars fade in slowly, stay a while, then fade all the way out. universe.js moves a star while it is invisible.
+   Bigger numbers of seconds = slower */
+.star{animation:twinkle 14s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.3);opacity:0}28%{transform:none;opacity:1}50%{transform:scale(.85);opacity:.8}72%{transform:none;opacity:1}}
+:nth-child(2)>.star{animation-duration:17s;animation-delay:-5s}:nth-child(3)>.star{animation-duration:15s;animation-delay:-9s}:nth-child(4)>.star{animation-duration:19s;animation-delay:-13s}:nth-child(5)>.star{animation-duration:16s;animation-delay:-3s}:nth-child(6)>.star{animation-duration:18s;animation-delay:-8s}
