@@ -1,0 +1,1082 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Artist">
+      
+      
+        <link rel="canonical" href="http://notes.artistuniverse.tech/personal_projects/the_inventory_mission/">
+      
+      
+        <link rel="prev" href="../build_your_own_git/">
+      
+      
+        <link rel="next" href="../build_your_own_shell/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>DevSec Blueprint (DSB) - The Inventory Mission (In Progress) - Artist's Notebook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Nunito";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/universe.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-inventory-mission" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Artist's Notebook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DevSec Blueprint (DSB) - The Inventory Mission (In Progress)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="au-links">
+      <a href="../.." aria-label="Back to all planets"><span class="long">Back to all planets</span><span class="short">All planets</span></a>
+      <a href="https://artistuniverse.tech" title="ArtistUniverse" class="md-header__button md-logo" aria-label="ArtistUniverse website" data-md-component="logo">
+        <span class="au-logo">ArtistUniverse</span>
+<svg class="site-logo-icon" width="58" height="50" viewBox="0 0 54 46" fill="none" aria-hidden="true">
+        <!-- stars -->
+        <path d="M6 6v7M2.5 9.5h7" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M47 4l1 2.4 2.6.3-2 1.7.6 2.6-2.2-1.4-2.2 1.4.6-2.6-2-1.7 2.6-.3z" fill="#d4af37"/>
+        <circle cx="49" cy="34" r="1.4" fill="#d4af37"/>
+        <circle cx="4" cy="36" r="1.1" fill="currentColor"/>
+        <!-- alien antennae -->
+        <path d="M22.5 8L19.5 2.5M29.5 8l3-5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="19.2" cy="2.3" r="1.8" fill="#d4af37" stroke="currentColor" stroke-width="1"/>
+        <circle cx="32.8" cy="2.3" r="1.8" fill="#d4af37" stroke="currentColor" stroke-width="1"/>
+        <!-- alien head -->
+        <ellipse cx="26" cy="14" rx="8.5" ry="7.5" fill="#a78bfa" stroke="currentColor" stroke-width="1.6"/>
+        <ellipse cx="22.6" cy="13" rx="2.1" ry="2.8" fill="#1c1b18" transform="rotate(-20 22.6 13)"/>
+        <ellipse cx="29.4" cy="13" rx="2.1" ry="2.8" fill="#1c1b18" transform="rotate(20 29.4 13)"/>
+        <circle cx="23.1" cy="12" r="0.7" fill="#ffffff"/>
+        <circle cx="29.9" cy="12" r="0.7" fill="#ffffff"/>
+        <!-- earth -->
+        <clipPath id="au-earth-clip"><circle cx="26" cy="31" r="14"/></clipPath>
+        <circle cx="26" cy="31" r="14" fill="#3b82c4"/>
+        <g clip-path="url(#au-earth-clip)">
+          <path d="M13 20c4-2 9-1 10 2s-2 5-4 6 0 4 2 6 1 7-2 9-5 0-6-3-1-5-3-8-2-9 3-12z" fill="#4caf50"/>
+          <path d="M29 18c4-1 9 0 11 3s-1 4-3 5 1 5 0 8-3 7-6 8-2-4-1-7-2-4-1-8 0-7 0-9z" fill="#4caf50"/>
+          <path d="M36 39c2-1 4 0 4 2s-2 2-4 1z" fill="#4caf50"/>
+          <path d="M12 31h28M14 24q12 4 24 0M14 38q12-4 24 0" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.35"/>
+          <ellipse cx="26" cy="31" rx="6" ry="14" stroke="#ffffff" stroke-width="0.9" opacity="0.35"/>
+        </g>
+        <circle cx="26" cy="31" r="14" stroke="currentColor" stroke-width="1.6"/>
+        <!-- alien hands -->
+        <circle cx="18.5" cy="19.5" r="2.4" fill="#a78bfa" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="33.5" cy="19.5" r="2.4" fill="#a78bfa" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+      </a>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../azure_appsec_pipeline/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Azure AppSec Pipeline
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../build_your_own_git/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CodeCrafters Build your own Git
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  DevSec Blueprint (DSB) - The Inventory Mission (In Progress)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../build_your_own_shell/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CodeCrafters Build your own Shell (On Hold)
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+  
+  <section class="band p-green">
+    <div>
+      <h1>The Inventory Mission</h1>
+      <p>A Python script that finds anything public in one Azure resource group and posts it to Discord.</p>
+      
+      <span class="status">In progress</span>
+    </div>
+    <div class="globe" data-planet="green" aria-hidden="true"></div>
+  </section>
+  
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  
+
+<svg class="big off" aria-hidden="true" viewBox="0 0 1440 940" fill=none stroke="#1f1b12" stroke-width=4 stroke-linecap=round stroke-linejoin=round font-family=Nunito font-weight=800>
+<defs><clipPath id=front><path d="M-420-220H-172V0H172V-220H420V220H-420z"/></clipPath><clipPath id=ca><circle r=165 /></clipPath><clipPath id=cb><circle r=165 /></clipPath><linearGradient id=light gradientUnits=userSpaceOnUse x1=14 y1=0 x2=430 y2=0><stop stop-color="#fffbe6" stop-opacity=.95 /><stop offset=.55 stop-color="#fff6d2" stop-opacity=.6 /><stop offset=1 stop-color="#fff6d2" stop-opacity=0 /></linearGradient><radialGradient id=lamp><stop stop-color="#fffbe6"/><stop offset=1 stop-color="#fffbe6" stop-opacity=0 /></radialGradient></defs>
+<!-- stars --><g fill="#fff" stroke-width=3><g transform="translate(70 90)"><path class=star d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5z"/></g><g transform="translate(890 110)"><path class=star d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5z"/></g><g transform="translate(860 390)"><path class=star d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5z"/></g><g transform="translate(488 790)"><path class=star d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5z"/></g><g transform="translate(1370 520)"><path class=star d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5z"/></g><g transform="translate(80 620)"><path class=star d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5z"/></g></g><g fill="#1f1b12" stroke=none><circle cx=700 cy=60 r=5 /><circle cx=960 cy=250 r=5 /><circle cx=690 cy=370 r=5 /><circle cx=110 cy=880 r=5 /><circle cx=880 cy=860 r=5 /><circle cx=1390 cy=820 r=5 /></g>
+<!-- planet A -->
+<g transform="translate(350 330) scale(.95) translate(-400 -650)"><a href="../azure_appsec_pipeline/" class=go aria-label="Go to Azure AppSec Pipeline"><g transform="translate(400 650)" id=pa><circle r=165 fill="transparent" stroke=none /><g class=lift>
+ <g transform="rotate(-10)"><path d="M-300 0A300 74 0 0 1 300 0" stroke-width=26 stroke-linecap=butt /><path d="M-300 0A300 74 0 0 1 300 0" stroke="#fff" stroke-width=18 stroke-linecap=square /><g font-family="JetBrains Mono" font-size=17 font-weight=500 text-anchor=middle>
+<g class="rider r1" transform="translate(-232 47)"><rect x=-46 y=-20 width=92 height=40 rx=10 fill="#f4b81c"/><text y=6 fill="#1f1b12" stroke=none>Bandit</text></g><g class="rider r2" transform="translate(-84 72)"><rect x=-54 y=-20 width=108 height=40 rx=10 fill="#f4b81c"/><text y=6 fill="#1f1b12" stroke=none>Gitleaks</text></g><g class="rider r3" transform="translate(74 72)"><rect x=-44 y=-20 width=88 height=40 rx=10 fill="#f4b81c"/><text y=6 fill="#1f1b12" stroke=none>Grype</text></g><g class="rider r4" transform="translate(222 49)"><rect x=-50 y=-20 width=100 height=40 rx=10 fill="#f4b81c"/><text y=6 fill="#1f1b12" stroke=none>Checkov</text></g></g></g>
+ <!-- tower -->
+ <circle cy=-212 r=46 fill="url(#lamp)" stroke=none /><g class=beam><g fill="url(#light)" stroke=none><path d="M14-217 430-317V-107L14-207z"/><path d="M14-217 430-267V-157L14-207z"/></g><g transform="translate(222 -212)" font-family="JetBrains Mono" font-size=17 font-weight=500 text-anchor=middle><rect x=-104 y=-20 width=208 height=40 rx=10 fill="#f4b81c"/><text y=6 fill="#1f1b12" stroke=none>Microsoft Sentinel</text></g></g>
+ <path d="M-20-150-13-200H13L20-150z" fill="#fff"/><path d="M-17-172-15.500-184H15.500L17-172z" fill="#ea6a47" stroke=none /><path d="M-20-150-13-200H13L20-150z"/><rect x=-17 y=-224 width=34 height=24 fill="#fff6d2"/><path d="M-22-224 0-244 22-224z" fill="#ea6a47"/>
+ <circle r=165 fill="#3b82c4"/>
+ <g clip-path="url(#ca)" stroke=none><path d="M-170-70C-90-110-40-40 40-75S130-110 180-80V-40C120-70 90-30 30-32S-90-60-170-25z" fill="#6aa9de"/><path d="M-170 70C-100 40-50 100 30 85S130 50 180 75V110C120 90 90 125 20 122S-90 85-170 108z" fill="#6aa9de"/><path d="M60-180A170 170 0 0 1 60 180 240 240 0 0 0 60-180z" fill="#1f1b12" opacity=.14 /></g>
+ <circle r=165 />
+ <g transform="rotate(-10)"><path d="M-300 0A300 74 0 0 0 300 0" stroke-width=26 stroke-linecap=butt /><path d="M-300 0A300 74 0 0 0 300 0" stroke="#fff" stroke-width=18 stroke-linecap=square /><g font-family="JetBrains Mono" font-size=17 font-weight=500 text-anchor=middle clip-path="url(#front)">
+<g class="rider r1" transform="translate(-232 47)"><rect x=-46 y=-20 width=92 height=40 rx=10 fill="#f4b81c"/><text y=6 fill="#1f1b12" stroke=none>Bandit</text></g><g class="rider r2" transform="translate(-84 72)"><rect x=-54 y=-20 width=108 height=40 rx=10 fill="#f4b81c"/><text y=6 fill="#1f1b12" stroke=none>Gitleaks</text></g><g class="rider r3" transform="translate(74 72)"><rect x=-44 y=-20 width=88 height=40 rx=10 fill="#f4b81c"/><text y=6 fill="#1f1b12" stroke=none>Grype</text></g><g class="rider r4" transform="translate(222 49)"><rect x=-50 y=-20 width=100 height=40 rx=10 fill="#f4b81c"/><text y=6 fill="#1f1b12" stroke=none>Checkov</text></g></g></g>
+ </g><text class=nm y=218 font-size=27 text-anchor=middle fill="#1f1b12" stroke=none>Azure AppSec Pipeline</text>
+</g></a></g>
+<!-- planet B + alien -->
+<g transform="translate(1100 622) scale(.9) translate(-1080 -660)"><g id=pb class=spot transform="translate(1080 660)"><g class="pal lift" role=button tabindex=0 aria-label="Say hi to the alien">
+ <g transform="translate(0 -176)">
+  <path d="M-52-20C-58-84 58-84 52-20L46 34H-46z" fill="#1f7244"/><path d="M-20-66Q0-50 20-66" />
+  <g class=wave><path d="M46-52C84-70 100-104 104-138" stroke-width=26 /><path d="M46-52C84-70 100-104 104-138" stroke="#a78bfa" stroke-width=18 />
+  <circle cx=105 cy=-146 r=17 fill="#a78bfa"/></g>
+  <path d="M-34-196-60-244M34-196 60-244"/><circle cx=-62 cy=-248 r=12 fill="#fff"/><circle cx=62 cy=-248 r=12 fill="#fff"/>
+  <ellipse cy=-138 rx=84 ry=72 fill="#a78bfa"/>
+  <ellipse cx=-33 cy=-142 rx=20 ry=28 fill="#1c1b18" transform="rotate(-20 -33 -142)"/><ellipse cx=33 cy=-142 rx=20 ry=28 fill="#1c1b18" transform="rotate(20 33 -142)"/>
+  <circle cx=-28 cy=-153 r=6 fill="#fff" stroke=none /><circle cx=38 cy=-153 r=6 fill="#fff" stroke=none /><path d="M-16-94Q0-82 16-94"/>
+  <!-- headphones -->
+  <path d="M-86-140C-90-232 90-232 86-140" stroke-width=14 /><path d="M-86-140C-90-232 90-232 86-140" stroke="#ea3b3b" stroke-width=7 /><rect x=-100 y=-164 width=26 height=54 rx=12 fill="#ea3b3b"/><rect x=74 y=-164 width=26 height=54 rx=12 fill="#ea3b3b"/>
+ </g>
+</g><a href="../build_your_own_git/" class=go aria-label="Go to CodeCrafters Build your own Git"><circle r=165 fill="transparent" stroke=none /><g class=lift> <circle r=165 fill="#ea6a47"/><g clip-path="url(#cb)"><path d="M-180 -68C-110 -90-60 -50 0 -68S110 -84 180 -62V190H-180z" fill="#e2582f"/><path d="M-180 -8C-110 -30-60 10 0 -8S110 -24 180 -2V190H-180z" fill="#f7a35c"/><path d="M-180 52C-110 30-60 70 0 52S110 36 180 58V190H-180z" fill="#c9472a"/><path d="M-180 104C-110 82-60 122 0 104S110 88 180 110V190H-180z" fill="#8a3a4a"/><g transform="translate(112 -84) rotate(10)"><path d="M-20-10-10-22H10L20-10 0 20z" fill="#a78bfa"/><path d="M-20-10H20M-7-10 0 18 7-10" stroke-width=3 /></g><g transform="translate(-92 -38) rotate(-14)"><path class=bone d="M-30-8a10 10 0 1 0-12 8a10 10 0 1 0 12 8H30a10 10 0 1 0 12-8a10 10 0 1 0-12-8z" fill="#fff"/></g><g transform="translate(48 -38) rotate(8)"><g><path d="M-24-24H16L26-14V26H-24z" fill="#3b82c4"/><path d="M-12-24V-8H10V-24" fill="#fff"/><path d="M-14 26V6H16V26" fill="#fff"/></g></g><g transform="translate(-28 26) rotate(0)"><circle r=27 fill="#fff0cf"/><path d="M27 0A24 24 0 0 1-20 6 18 18 0 0 1 12-8 12 12 0 0 1-6 6 6 6 0 0 1 3-2" stroke-width=4 /></g><g transform="translate(66 76) rotate(-8)"><g class="bone skull"><path d="M-44-6C-44-30-8-36 6-20L40-10C50-6 50 8 40 10H4C-2 26-44 22-44-6z" fill="#fff"/><circle cx=-18 cy=-8 r=7 fill="#1f1b12" stroke=none /><path d="M10 10V17M20 10V17M30 10V17" stroke-width=4 /><circle cx=36 cy=-3 r=2.500 fill="#1f1b12" stroke=none /></g></g><g transform="translate(-82 82) rotate(20)"><path class="bone second" d="M-30-8a10 10 0 1 0-12 8a10 10 0 1 0 12 8H30a10 10 0 1 0 12-8a10 10 0 1 0-12-8z" fill="#fff"/></g><g transform="translate(-14 134) rotate(-12)"><path d="M-20-10-10-22H10L20-10 0 20z" fill="#7cc79b"/><path d="M-20-10H20M-7-10 0 18 7-10" stroke-width=3 /></g><path d="M60-180A170 170 0 0 1 60 180 240 240 0 0 0 60-180z" fill="#1f1b12" opacity=".13" stroke=none /></g><circle r=165 />
+ <!-- legs + laptop -->
+ <path d="M-30-150C-48-128-52-118-50-100M30-150C48-128 52-118 50-100" stroke-width=30 /><path d="M-30-150C-48-128-52-118-50-100M30-150C48-128 52-118 50-100" stroke="#a78bfa" stroke-width=22 />
+ <path d="M-46-206H34L42-148H-54z" fill="#fff"/><path d="M-66-146H54" stroke-width=9 /><path d="M-16-186-28-177-16-168M6-186 18-177 6-168" stroke-width=4 />
+ </g><text class=nm y=208 font-size=27 text-anchor=middle fill="#1f1b12" stroke=none>CodeCrafters Build your own Git</text></a>
+</g>
+</g>
+<g id=pc class=spot transform="translate(300 722)"><a class=go href="./" aria-label="Go to The Inventory Mission"><circle r=109 fill="transparent" stroke=none /><g class=lift><g transform="scale(0.66)" stroke-width=5.500><g transform="rotate(-84) translate(0 -165)"><path d="M0 6V-20" stroke-width=9 /><path d="M-14-16A18 18 0 0 1-24-46 24 24 0 0 1 24-46 18 18 0 0 1 14-16z" fill="#1f7244"/></g><g transform="rotate(-60) translate(0 -165)"><path d="M-30 8V-44H30V8z" fill="#fff"/><path d="M-39-44 0-78 39-44z" fill="#3b82c4"/><path d="M-10 6V-24H10V6z" fill="#1f1b12"/><circle cx=4 cy=-9 r=2.500 fill="#f4b81c" stroke=none /></g><g transform="rotate(-34) translate(0 -165)"><path d="M-20 8V-68A20 14 0 0 1 20-68V8z" fill="#fff"/><path d="M-20-46H20M-20-22H20" stroke-width=4 /></g><g transform="rotate(-10) translate(0 -165)"><path d="M-32 8V-58H32V8z" fill="#d5dbe3"/><circle cy=-26 r=18 fill="#fff"/><path d="M0-38V-14M-12-26H12" stroke-width=4 /></g><g transform="rotate(14) translate(0 -165)"><path d="M0 6V-20" stroke-width=9 /><path d="M-14-16A18 18 0 0 1-24-46 24 24 0 0 1 24-46 18 18 0 0 1 14-16z" fill="#1f7244"/></g><g transform="rotate(33) translate(0 -165)"><path d="M0 6V-20" stroke-width=9 /><path d="M-14-16A18 18 0 0 1-24-46 24 24 0 0 1 24-46 18 18 0 0 1 14-16z" fill="#4caf6e"/></g><g transform="rotate(60)"><g class=saucer><path d="M-22-268-58-150H58L22-268z" fill="#fff6d2" opacity=".8" stroke=none /><g transform="translate(0 -40)"><path d="M-30-252C-30-296 30-296 30-252z" fill="#a8dcff"/><ellipse cy=-243 rx=64 ry=20 fill="#a78bfa"/><g fill="#f4b81c" stroke-width=3><circle cx=-36 cy=-241 r=6 /><circle cy=-236 r=6 /><circle cx=36 cy=-241 r=6 /></g></g></g></g><g transform="rotate(60) translate(0 -165)"><path d="M-32 8V-44H32V8z" fill="#ffb3a1"/><path d="M-41-44 0-78 41-44z" fill="#ea6a47"/><path d="M-13 6V-28H13V6z" fill="#ffe680"/><path d="M13-28 30-36V10L13 6z" fill="#1f7244"/></g><g transform="rotate(88) translate(0 -165)"><path d="M0 6V-20" stroke-width=9 /><path d="M-14-16A18 18 0 0 1-24-46 24 24 0 0 1 24-46 18 18 0 0 1 14-16z" fill="#1f7244"/></g><circle r=165 fill="#2f9e63"/><g clip-path="url(#ca)" stroke=none><path d="M-175-60C-120-120-50-120-40-70S-90-20-70 20-120 90-175 60z" fill="#7cc79b"/><path d="M10 60C60 20 120 50 110 100S20 170-10 130-20 90 10 60z" fill="#7cc79b"/><path d="M20-60C50-84 96-70 88-34S30-24 20-60z" fill="#7cc79b"/><path d="M60-180A170 170 0 0 1 60 180 240 240 0 0 0 60-180z" fill="#1f1b12" opacity=".13" stroke=none /></g><circle r=165 /></g></g><text class=nm y=155 font-size=27 text-anchor=middle fill="#1f1b12" stroke=none>The Inventory Mission</text><text class=nm y=183 font-size=20 text-anchor=middle fill="#1f1b12" stroke=none>In progress</text></a></g>
+<g id=pd class=spot transform="translate(672 640)"><a class=go href="../build_your_own_shell/" aria-label="Go to CodeCrafters Build your own Shell"><circle r=116 fill="transparent" stroke=none /><g class=lift><g transform="scale(0.7)" stroke-width=5.500><path d="M-196 182C-150 176-140 140-90 140H90C140 140 150 110 154 74 160 22 246 24 248 88 250 150 214 184 150 184z" fill="#ffd9a0"/><path d="M190 44 188-4M222 44 240-4"/><path d="M194 104Q206 114 218 104" stroke-width=4 /><circle cx=182 cy=92 r=7 fill="#f08bb0" stroke=none /><circle cx=228 cy=92 r=7 fill="#f08bb0" stroke=none /><circle cx=189 cy=-14 r=17 fill="#ffd9a0"/><circle cx=242 cy=-14 r=17 fill="#ffd9a0"/><path d="M179-14Q189-4 199-14M232-14Q242-4 252-14" stroke-width=4 /><g class=zz fill="#1f1b12" stroke=none font-family=Nunito font-weight=800><text x=258 y=-42 font-size=36>z</text><text x=276 y=-78 font-size=46>z</text><text x=296 y=-122 font-size=58>z</text></g><circle r=165 fill="#f08bb0"/><g clip-path="url(#ca)"><path d="M87.4 139.9L101.3 129.0L113.7 116.7L124.8 103.3L134.2 88.8L142.0 73.6L148.1 57.7L152.4 41.4L154.9 24.8L155.6 8.3L154.6 -8.2L151.8 -24.3L147.3 -39.9L141.2 -54.8L133.6 -68.9L124.7 -81.9L114.4 -93.8L103.0 -104.5L90.6 -113.8L77.4 -121.6L63.6 -128.0L49.2 -132.7L34.5 -135.9L19.7 -137.4L4.9 -137.4L-9.6 -135.7L-23.8 -132.6L-37.5 -127.9L-50.5 -121.8L-62.7 -114.5L-73.9 -105.9L-84.0 -96.3L-93.0 -85.7L-100.8 -74.2L-107.2 -62.2L-112.2 -49.5L-115.9 -36.6L-118.1 -23.4L-118.8 -10.1L-118.2 3.0L-116.2 15.9L-112.8 28.4L-108.1 40.4L-102.3 51.7L-95.3 62.2L-87.4 71.8L-78.5 80.5L-68.8 88.0L-58.5 94.5L-47.7 99.8L-36.5 103.8L-25.0 106.6L-13.4 108.1L-1.8 108.4L9.6 107.5L20.7 105.4L31.5 102.1L41.7 97.8L51.2 92.4L60.1 86.1L68.1 79.0L75.2 71.2L81.4 62.8L86.6 53.8L90.7 44.5L93.8 34.9L95.8 25.1L96.7 15.3L96.5 5.6L95.3 -3.9L93.2 -13.1L90.0 -21.9L86.0 -30.2L81.2 -37.9L75.6 -44.9L69.4 -51.2L62.6 -56.8L55.4 -61.4L47.8 -65.3L39.9 -68.2L31.9 -70.2L23.8 -71.3L15.7 -71.5L7.8 -70.8L0.1 -69.3L-7.3 -66.9L-14.3 -63.9L-20.8 -60.1L-26.8 -55.7L-32.1 -50.7L-36.9 -45.3L-40.9 -39.5L-44.3 -33.3L-46.9 -26.9L-48.8 -20.3L-49.9 -13.7L-50.3 -7.1L-50.0 -0.6L-49.0 5.7L-47.3 11.8L-45.1 17.6L-42.2 23.0L-38.9 27.9L-35.1 32.4L-30.9 36.4L-26.4 39.9L-21.6 42.8L-16.7 45.1L-11.6 46.8L-6.5 47.9L-1.4 48.5L3.6 48.5L8.5 47.9L13.2 46.9L17.6 45.4L21.7 43.5L25.5 41.2L28.9 38.5L32.0 35.6L34.6 32.4L36.7 29.1L38.5 25.7L39.7 22.2L40.6 18.6L41.0 15.2L41.0 11.8L40.7 8.5L40.0 5.5L38.9 2.6L37.6 -0.0L36.1 -2.4L34.3 -4.5L32.3 -6.2L30.3 -7.7L28.2 -8.8L26.0 -9.6L23.8 -10.1L21.7 -10.3L19.7 -10.2L17.8 -9.9L16.0 -9.3L14.4 -8.5L13.0 -7.6L11.8 -6.5L10.8 -5.3L10.1 -4.0L9.5 -2.7L9.2 -1.4L9.1 -0.2L9.2 1.0L9.4 2.1" stroke="#fbd0e0" stroke-width=34 /><path d="M154.9 24.8L124.1 19.9M133.6 -68.9L107.2 -55.0M63.6 -128.0L51.2 -102.2M-23.8 -132.6L-18.6 -105.8M-93.0 -85.7L-73.8 -68.3M-118.8 -10.1L-94.4 -7.8M-95.3 62.2L-75.4 50.1M-36.5 103.8L-28.2 83.4M31.5 102.1L26.2 82.1M81.4 62.8L66.3 50.7M96.5 5.6L78.5 5.0M75.6 -44.9L61.9 -35.4M31.9 -70.2L27.0 -55.5M-14.3 -63.9L-9.8 -50.4M-44.3 -33.3L-33.7 -25.9M-49.0 5.7L-37.4 5.3M-30.9 36.4L-22.8 30.0M-1.4 48.5L1.0 39.7M25.5 41.2L22.6 33.9" stroke="#d9628f" stroke-width=5 /><path d="M60-180A170 170 0 0 1 60 180 240 240 0 0 0 60-180z" fill="#1f1b12" opacity=".13" stroke=none /><path d="M87.4 139.9L101.3 129.0L113.7 116.7L124.8 103.3L134.2 88.8L142.0 73.6L148.1 57.7L152.4 41.4L154.9 24.8L155.6 8.3L154.6 -8.2L151.8 -24.3L147.3 -39.9L141.2 -54.8L133.6 -68.9L124.7 -81.9L114.4 -93.8L103.0 -104.5L90.6 -113.8L77.4 -121.6L63.6 -128.0L49.2 -132.7L34.5 -135.9L19.7 -137.4L4.9 -137.4L-9.6 -135.7L-23.8 -132.6L-37.5 -127.9L-50.5 -121.8L-62.7 -114.5L-73.9 -105.9L-84.0 -96.3L-93.0 -85.7L-100.8 -74.2L-107.2 -62.2L-112.2 -49.5L-115.9 -36.6L-118.1 -23.4L-118.8 -10.1L-118.2 3.0L-116.2 15.9L-112.8 28.4L-108.1 40.4L-102.3 51.7L-95.3 62.2L-87.4 71.8L-78.5 80.5L-68.8 88.0L-58.5 94.5L-47.7 99.8L-36.5 103.8L-25.0 106.6L-13.4 108.1L-1.8 108.4L9.6 107.5L20.7 105.4L31.5 102.1L41.7 97.8L51.2 92.4L60.1 86.1L68.1 79.0L75.2 71.2L81.4 62.8L86.6 53.8L90.7 44.5L93.8 34.9L95.8 25.1L96.7 15.3L96.5 5.6L95.3 -3.9L93.2 -13.1L90.0 -21.9L86.0 -30.2L81.2 -37.9L75.6 -44.9L69.4 -51.2L62.6 -56.8L55.4 -61.4L47.8 -65.3L39.9 -68.2L31.9 -70.2L23.8 -71.3L15.7 -71.5L7.8 -70.8L0.1 -69.3L-7.3 -66.9L-14.3 -63.9L-20.8 -60.1L-26.8 -55.7L-32.1 -50.7L-36.9 -45.3L-40.9 -39.5L-44.3 -33.3L-46.9 -26.9L-48.8 -20.3L-49.9 -13.7L-50.3 -7.1L-50.0 -0.6L-49.0 5.7L-47.3 11.8L-45.1 17.6L-42.2 23.0L-38.9 27.9L-35.1 32.4L-30.9 36.4L-26.4 39.9L-21.6 42.8L-16.7 45.1L-11.6 46.8L-6.5 47.9L-1.4 48.5L3.6 48.5L8.5 47.9L13.2 46.9L17.6 45.4L21.7 43.5L25.5 41.2L28.9 38.5L32.0 35.6L34.6 32.4L36.7 29.1L38.5 25.7L39.7 22.2L40.6 18.6L41.0 15.2L41.0 11.8L40.7 8.5L40.0 5.5L38.9 2.6L37.6 -0.0L36.1 -2.4L34.3 -4.5L32.3 -6.2L30.3 -7.7L28.2 -8.8L26.0 -9.6L23.8 -10.1L21.7 -10.3L19.7 -10.2L17.8 -9.9L16.0 -9.3L14.4 -8.5L13.0 -7.6L11.8 -6.5L10.8 -5.3L10.1 -4.0L9.5 -2.7L9.2 -1.4L9.1 -0.2L9.2 1.0L9.4 2.1" stroke-width=6 /></g><circle r=165 /></g></g><text class=nm y=162 font-size=27 text-anchor=middle fill="#1f1b12" stroke=none>CodeCrafters</text><text class=nm y=193 font-size=27 text-anchor=middle fill="#1f1b12" stroke=none>Build your own Shell</text><text class=nm y=221 font-size=20 text-anchor=middle fill="#1f1b12" stroke=none>On hold</text></a></g>
+<g transform="translate(16 2)"><g id=bub><path d="M1120 96H1366a18 18 0 0 1 18 18V166a18 18 0 0 1-18 18H1170L1140 214 1138 184H1120a18 18 0 0 1-18-18V114a18 18 0 0 1 18-18z" fill="#fff"/><text class=line x=1243 y=150 font-size=26 text-anchor=middle fill="#1f1b12" stroke=none>Wah gwan everyone!</text></g>
+</g></svg>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://artistuniverse.tech" title="Artist&#39;s Notebook" class="md-nav__button md-logo" aria-label="Artist's Notebook" data-md-component="logo">
+      <span class="au-logo">ArtistUniverse</span>
+<svg class="site-logo-icon" width="58" height="50" viewBox="0 0 54 46" fill="none" aria-hidden="true">
+        <!-- stars -->
+        <path d="M6 6v7M2.5 9.5h7" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M47 4l1 2.4 2.6.3-2 1.7.6 2.6-2.2-1.4-2.2 1.4.6-2.6-2-1.7 2.6-.3z" fill="#d4af37"/>
+        <circle cx="49" cy="34" r="1.4" fill="#d4af37"/>
+        <circle cx="4" cy="36" r="1.1" fill="currentColor"/>
+        <!-- alien antennae -->
+        <path d="M22.5 8L19.5 2.5M29.5 8l3-5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="19.2" cy="2.3" r="1.8" fill="#d4af37" stroke="currentColor" stroke-width="1"/>
+        <circle cx="32.8" cy="2.3" r="1.8" fill="#d4af37" stroke="currentColor" stroke-width="1"/>
+        <!-- alien head -->
+        <ellipse cx="26" cy="14" rx="8.5" ry="7.5" fill="#a78bfa" stroke="currentColor" stroke-width="1.6"/>
+        <ellipse cx="22.6" cy="13" rx="2.1" ry="2.8" fill="#1c1b18" transform="rotate(-20 22.6 13)"/>
+        <ellipse cx="29.4" cy="13" rx="2.1" ry="2.8" fill="#1c1b18" transform="rotate(20 29.4 13)"/>
+        <circle cx="23.1" cy="12" r="0.7" fill="#ffffff"/>
+        <circle cx="29.9" cy="12" r="0.7" fill="#ffffff"/>
+        <!-- earth -->
+        <clipPath id="au-earth-clip"><circle cx="26" cy="31" r="14"/></clipPath>
+        <circle cx="26" cy="31" r="14" fill="#3b82c4"/>
+        <g clip-path="url(#au-earth-clip)">
+          <path d="M13 20c4-2 9-1 10 2s-2 5-4 6 0 4 2 6 1 7-2 9-5 0-6-3-1-5-3-8-2-9 3-12z" fill="#4caf50"/>
+          <path d="M29 18c4-1 9 0 11 3s-1 4-3 5 1 5 0 8-3 7-6 8-2-4-1-7-2-4-1-8 0-7 0-9z" fill="#4caf50"/>
+          <path d="M36 39c2-1 4 0 4 2s-2 2-4 1z" fill="#4caf50"/>
+          <path d="M12 31h28M14 24q12 4 24 0M14 38q12-4 24 0" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.35"/>
+          <ellipse cx="26" cy="31" rx="6" ry="14" stroke="#ffffff" stroke-width="0.9" opacity="0.35"/>
+        </g>
+        <circle cx="26" cy="31" r="14" stroke="currentColor" stroke-width="1.6"/>
+        <!-- alien hands -->
+        <circle cx="18.5" cy="19.5" r="2.4" fill="#a78bfa" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="33.5" cy="19.5" r="2.4" fill="#a78bfa" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+    </a>
+    Artist's Notebook
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../azure_appsec_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure AppSec Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build_your_own_git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CodeCrafters Build your own Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevSec Blueprint (DSB) - The Inventory Mission (In Progress)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevSec Blueprint (DSB) - The Inventory Mission (In Progress)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thought-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thought Process
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thought Process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#doing-extra-shit-aka-terraform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doing Extra Shit aka ✨Terraform✨
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨Python✨
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging-aka-my-rabbit-hole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨Logging✨ (aka my rabbit hole)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build_your_own_shell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CodeCrafters Build your own Shell (On Hold)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thought-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thought Process
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thought Process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#doing-extra-shit-aka-terraform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doing Extra Shit aka ✨Terraform✨
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨Python✨
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging-aka-my-rabbit-hole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨Logging✨ (aka my rabbit hole)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+  
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <h1 id="the-inventory-mission">The Inventory Mission<a class="headerlink" href="#the-inventory-mission" title="Permanent link">&para;</a></h1>
+<p>In this capstone I build a Python script, running as an Azure Function, that looks at everything in one Azure resource group, flags anything public to the internet, and posts what it finds to Discord.</p>
+<p>The quick version of the setup: an Azure Function (Python, Flex Consumption) runs as a user-assigned managed identity with a custom <code>*/read</code> role and asks Azure Resource Graph for every resource in the group. The Discord webhook lives in Key Vault. Logs go to App Insights.</p>
+<p>This page is the story of how I built it, including all the times I stopped and asked "wait, why?"</p>
+<h2 id="thought-process">Thought Process<a class="headerlink" href="#thought-process" title="Permanent link">&para;</a></h2>
+<h3 id="doing-extra-shit-aka-terraform">Doing Extra Shit aka ✨Terraform✨<a class="headerlink" href="#doing-extra-shit-aka-terraform" title="Permanent link">&para;</a></h3>
+<p>Building out the infrastructure was not included in the capstone, but I still wanted to do it so I can get my brain juices flowing. I thought about using Bicep but eh.</p>
+<h4 id="1-building-the-infrastructure">1. Building the infrastructure<a class="headerlink" href="#1-building-the-infrastructure" title="Permanent link">&para;</a></h4>
+<p>Building out the infrastructure was not time-consuming (an hour on Adderall). I used the Terraform registry for any modules/examples I could reuse (work smarter not harder). I needed a Key Vault to hold my Discord webhook URL, a managed identity for my Azure Function, the Azure Function itself, a storage account and blob container for my function runtime, a bunch of pre-reqs, and the public container was going to be deployed via the portal.</p>
+<p>First surprise: the provider block needs <code>features {}</code> even when it's empty. The azurerm provider just won't run without it. It's where you change how the provider behaves (like whether Terraform purges a soft-deleted Key Vault on <code>destroy</code>), and leaving it empty means "use the defaults." (<a href="https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/features-block">features block</a>)</p>
+<p>Then there's the identity. I think of the managed identity as an employee badge. I made the badge (<code>azurerm_user_assigned_identity</code>) and gave it permissions with my role assignments, but making a badge doesn't hand it to anyone. Without an <code>identity</code> block, the function app walks around with no badge, and every door (Key Vault, storage, my resource group) says "who are you?" The <code>identity</code> block is me handing the badge to the function, so when my code asks Azure for access, it shows up as that identity.</p>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">identity</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="na">type</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s2">"UserAssigned"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="na">identity_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nv">azurerm_user_assigned_identity.inventory-mission-managed-identity.id</span><span class="p">]</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Those square brackets tripped me up, because the registry example on the Flex Consumption page doesn't use a user-assigned identity and never shows them. <code>[ ]</code> means "a list." One function app can carry more than one badge, so <code>identity_ids</code> is always a list, even with one item in it (a shopping list with one thing on it is still a list). The Argument Reference spells it out: "a list of User Assigned Managed Identity IDs." (<a href="https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/function_app_flex_consumption">function_app_flex_consumption</a>)</p>
+<p>On the Key Vault, I left purge protection off, because this is a lab. With it on, a deleted vault can't be wiped for good until the retention period ends (7 days for me), so after <code>terraform destroy</code> the vault name stays locked and my next <code>apply</code> fails. In production you'd want it on, so nobody (attacker or sleepy admin) can permanently destroy your secrets. And once you turn it on, you can never turn it off. (<a href="https://learn.microsoft.com/azure/key-vault/general/soft-delete-overview">Key Vault soft-delete</a>)</p>
+<p>For logging, I almost added <code>azurerm_log_analytics_storage_insights</code> too. Turns out I didn't need it. That resource tells Log Analytics to read logs already sitting in a storage account, which is an older way to collect logs, and my function sends logs straight to App Insights. All I needed was App Insights with <code>workspace_id</code> pointing at the workspace (the workspace's resource <code>.id</code>, not its GUID), plus <code>application_insights_connection_string</code> in the function's <code>site_config</code>. Creating App Insights alone does nothing. Until the function knows the connection string, it just sits there empty. (<a href="https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource">Workspace-based App Insights</a>)</p>
+<p>And all of that data goes to my Sentinel workspace. That was a deliberate call, which is why I used a <code>data</code> block to look up the workspace I already have instead of creating a new one with Terraform.</p>
+<h4 id="2-why-no-modules">2. Why no modules?<a class="headerlink" href="#2-why-no-modules" title="Permanent link">&para;</a></h4>
+<p>Why not break the Terraform into modules like I did in this <a href="https://github.com/ArtistYay/azure-appsec-pipeline">project</a>, or give resources their own file? Well I'm lazy and this is extraness for a project. Maybe in the future I will but...no.</p>
+<h4 id="3-giving-myself-secrets-officer">3. Giving myself Secrets Officer<a class="headerlink" href="#3-giving-myself-secrets-officer" title="Permanent link">&para;</a></h4>
+<p>In order for me to write the Discord webhook URL to the Key Vault (since I enabled RBAC on it), I myself needed permissions too, so I had to assign the <code>Key Vault Secrets Officer</code> role to myself.</p>
+<p>The function needs Key Vault access too, and my first instinct was to just add it to my custom role. That's a bad idea, and here's what clicked for me: the role definition is the <em>what</em>, and the role assignment is the <em>where</em>. One assignment has one scope. If I put <code>getSecret</code> in my custom role and assign it to the resource group, the function can read every secret in every vault in that group. So the function gets the built-in Key Vault Secrets User role, assigned to just my vault. Every role assignment answers three questions: who (<code>principal_id</code>), what (<code>role_definition_name</code>), and where (<code>scope</code>). (<a href="https://learn.microsoft.com/azure/key-vault/general/rbac-guide">Key Vault RBAC guide</a>)</p>
+<p>While building the custom role I kept wondering where names like <code>Microsoft.Compute/virtualMachines/read</code> even come from. Microsoft publishes all of them. The <a href="https://learn.microsoft.com/azure/role-based-access-control/resource-provider-operations">resource provider operations</a> page lists every action for every service, the <a href="https://learn.microsoft.com/azure/role-based-access-control/custom-roles">custom roles</a> page shows how the role JSON is laid out, and <code>az provider operation show --namespace Microsoft.Compute</code> gets you the same list from the CLI. I ended up using <code>*/read</code> scoped to the resource group. It reads config but doesn't include actions like <code>listKeys/action</code>, so it can't pull storage keys or app secrets.</p>
+<p>Order matters here too. Terraform figures out build order from references: if resource B mentions resource A, A gets built first. But two of my resources need something they never reference. The secret needs my Secrets Officer role before Terraform writes it, and the function app needs its Storage Blob Data role before it starts. So both get a <code>depends_on</code>, which tells Terraform the order directly (it takes the resource itself, not <code>.id</code>). Same reason I use <code>azurerm_resource_group.rg-inventory-mission.name</code> instead of <code>var.resource_group_name</code>: a variable is just a string, so Terraform has no idea the resource group has to exist first. Even with all that, the first <code>apply</code> can still throw a 403, because new role assignments take a minute or two to spread across Azure. Run <code>apply</code> again and move on.</p>
+<p>The last thing I wanted was the webhook sitting in <code>terraform.tfstate</code>. The fix is a write-only argument: Terraform sends the value to Azure and never saves it in state. It needs Terraform 1.11 or newer. (<a href="https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret">key_vault_secret</a>)</p>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"key_vault_secret_value"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="na">type</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="na">sensitive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="c1"> # hides it in terminal output</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="na">ephemeral</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">true</span><span class="c1"> # keeps it out of state and saved plans</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"azurerm_key_vault_secret"</span><span class="w"> </span><span class="nv">"inventory-mission-secret"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="na">name</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="nv">var.key_vault_secret_name</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="na">key_vault_id</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nv">azurerm_key_vault.kv-inventory-mission.id</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="na">value_wo</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="nv">var.key_vault_secret_value</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="na">value_wo_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">var.key_vault_secret_version</span><span class="c1"> # bump this when the URL changes</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Since Terraform can't see a write-only value, it won't notice if I change the URL, so updating it means changing the URL and bumping <code>value_wo_version</code>. One catch: I put the URL in a <code>.tfvars</code> file. That keeps it out of state, but it's still plain text on my laptop. I moved the problem, I didn't remove it. So <code>*.tfvars</code> and <code>*.tfstate*</code> went in <code>.gitignore</code> before the first commit.</p>
+<h4 id="4-the-game-plan">4. The game plan<a class="headerlink" href="#4-the-game-plan" title="Permanent link">&para;</a></h4>
+<p>So the game plan was simple: use the registry to get what's needed (resources, data, etc.), then spam <code>fmt</code> and <code>validate</code> on the template (if I didn't know something I googled), and lastly run checkov (I know that's not enough) to see if there are any security gaps. (Everything you need installed to follow along is in the README's prerequisites.)</p>
+<h4 id="5-checkov-findings">5. Checkov findings<a class="headerlink" href="#5-checkov-findings" title="Permanent link">&para;</a></h4>
+<p>Checkov flagged a bunch of findings, but three (CKV_AZURE_114, CKV_AZURE_189, CKV_AZURE_59) stuck out to me. CKV_AZURE_114 was very vague on what the content types are, even when reading <a href="https://aquasecurity.github.io/tfsec/v1.0.0/checks/azure/keyvault/content-type-for-secret/">these</a> docs, so I went with the closest thing to true.</p>
+<h4 id="6-first-apply-role-errors">6. First apply: role errors<a class="headerlink" href="#6-first-apply-role-errors" title="Permanent link">&para;</a></h4>
+<p>Ran <code>terraform apply</code> and everything was peachy....lol nah I'm jk. Looks like my Security Admin account that I'm running <code>terraform apply</code> with does not have the rights to create a custom role and assign it to resources, so I had to give the account <code>User Access Administrator</code> at the resource group level, ran <code>apply</code> again and got another error...</p>
+<p>All four of those 403s were <code>roleDefinitions/write</code> or <code>roleAssignments/write</code>. Security Admin manages security settings, but it can't create roles or hand them out. Global Admin wouldn't have helped either, because that's an Entra ID role and Azure RBAC is a whole separate system. User Access Administrator scoped to the resource group covers both and nothing else. Owner would work too, but that's way more power than I need. After assigning it: <code>az logout</code>, <code>az login</code>, <code>apply</code>. (<a href="https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/privileged#user-access-administrator">User Access Administrator</a>)</p>
+<h4 id="7-second-apply-key-vault-blocked-me">7. Second apply: Key Vault blocked me<a class="headerlink" href="#7-second-apply-key-vault-blocked-me" title="Permanent link">&para;</a></h4>
+<p>Remember that checkov finding (CKV_AZURE_189) where I disabled public access on the Key Vault? Well, it blocked me. I'm writing the secret from my laptop over the internet, so the vault rejected my request with a <code>ForbiddenByConnection</code> 403. I ended up turning public access back on and skipping the check, because I was NOT going to pay for a private endpoint.</p>
+<p>What confused me was that I was logged in with <code>az login</code>. But Key Vault checks two things, and both have to pass:</p>
+<ol>
+<li>Who are you? (<code>az login</code> plus your RBAC role.) I passed.</li>
+<li>Where are you calling from? (The network firewall.) I failed, because my laptop is on the public internet and I'd just closed that door.</li>
+</ol>
+<p>Being logged in only answers #1. The firewall says no before it ever checks who I am. My function would've hit the same wall, since Azure Functions aren't on Key Vault's trusted services list and can't skip the firewall. Doing it properly means a VNet, a private endpoint, and VNet integration on the function. That's a whole project (and money). So this is a known gap I chose to accept, with RBAC as the main control. (<a href="https://learn.microsoft.com/azure/key-vault/general/network-security">Key Vault network security</a>, <a href="https://learn.microsoft.com/azure/key-vault/general/overview-vnet-service-endpoints#trusted-services">trusted services</a>)</p>
+<p>With public access back on, <code>apply</code> finally went through and everything deployed:</p>
+<p><img alt="SMELL WHAT THE ROCK IS COOKING" src="../../images/evidence_that_its_works.png" /></p>
+<h4 id="8-destroy-error">8. Destroy error<a class="headerlink" href="#8-destroy-error" title="Permanent link">&para;</a></h4>
+<p>Another error hit when I tried to delete the resource group. App Insights created a smart detection rule and action group by default, so be wary of that. You can set <a href="https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/features-block"><code>prevent_deletion_if_contains_resources</code></a> to false to combat that.</p>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">provider</span><span class="w"> </span><span class="nv">"azurerm"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nb">features</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nb">resource_group</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">      </span><span class="na">prevent_deletion_if_contains_resources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="no">false</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>That flag means "delete everything in here, no questions asked." Fine for a throwaway resource group. Scary anywhere else.</p>
+<h3 id="python">✨Python✨<a class="headerlink" href="#python" title="Permanent link">&para;</a></h3>
+<h4 id="9-pseudocode-first">9. Pseudocode first<a class="headerlink" href="#9-pseudocode-first" title="Permanent link">&para;</a></h4>
+<p>My worst enemy at times... First thing I did was create the script and add comments for pseudocode. I wanted to make sure I knew what I wanted to do, then translate it into code.</p>
+<p>Writing it out made me realize I hadn't really defined "public-facing." It's actually two separate questions, and the function should check both:</p>
+<ul>
+<li>Network: can the internet reach it? For Storage and Key Vault, that's whether public network access is on and whether the firewall defaults to Allow.</li>
+<li>Login: can someone get in without signing in? Storage, yes, if anonymous blob access is allowed. Key Vault, never, it always needs a login.</li>
+</ul>
+<p>I first thought public storage meant "anyone with a Microsoft account." Wrong. Anonymous blob access means anyone with no account at all. So a vault can be reachable but still locked, while a storage account can be reachable <em>and</em> unlocked.</p>
+<p>I also went looking for a list of every Azure service that can be public-facing. There isn't one official list. The closest thing is the <a href="https://learn.microsoft.com/azure/private-link/availability">Private Link availability page</a>, since pretty much anything that can take a private endpoint has a public endpoint by default. It only covers PaaS though, so stuff exposed through a Public IP (VMs, Load Balancer, Azure Firewall, Bastion, VPN Gateway) isn't on it. That's a big reason I ended up on Resource Graph (more on that next): I don't have to know every type ahead of time to see it. What I <em>do</em> have to know is what "public" means for each type, so <code>is_public()</code> starts with the ones in my resource group (Storage, Key Vault, the Function App) and grows from there. (Idea sprawl is real.)</p>
+<h4 id="10-setting-up-the-venv">10. Setting up the venv<a class="headerlink" href="#10-setting-up-the-venv" title="Permanent link">&para;</a></h4>
+<p>Next, I set up a Python virtual environment. To be honest, I created it earlier, during the Terraform work, because I needed it to run Checkov. Then I went looking for one SDK package that reads every resource. There isn't one. Each service has its own management package (<code>azure-mgmt-storage</code>, <code>azure-mgmt-keyvault</code>, <code>azure-mgmt-web</code> and so on), so checking everything that way means a new package, a new client and new code for every type.</p>
+<p>At first I went with per-service packages anyway, because Azure Resource Graph <a href="https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview#how-resource-graph-is-kept-current">isn't always up to date</a>. It updates a short time after a resource changes, and I liked the idea of reading live settings straight from each service. Then I narrowed the script down to three types and realized I'd changed the mission. The goal is anything public in the resource group, not three things I picked. So I switched to Resource Graph: one package, one KQL query, every resource type. The tradeoff I'm accepting is that the data can lag a little behind a change. (<a href="https://learn.microsoft.com/azure/governance/resource-graph/first-query-python">Resource Graph Python quickstart</a>)</p>
+<p>That decision also settled my role question. Resource Graph only returns resources the identity is allowed to read (<a href="https://learn.microsoft.com/azure/governance/resource-graph/overview#permissions-in-azure-resource-graph">permissions</a>), so <code>*/read</code> on the resource group is exactly what it needs. A narrower role would quietly hide resource types from the scan.</p>
+<p>My first <code>requirements.txt</code> came from <code>pip freeze</code> and had 100+ lines. I work on both macOS and Windows, and my venv is my local toolbox, with checkov, pytest, and the function's packages all mixed together, and <code>pip freeze</code> dumps all of it (mostly checkov's helpers like boto3, docker and GitPython). It even grabbed <code>pywin32</code> from my Windows machine, which is Windows-only and would break the deploy, because Flex Consumption runs on Linux. So I rewrote it by hand with only what the code imports, and pip pulls in the rest by itself.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>azure-functions==2.4.0
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>azure-identity==1.27.1
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>azure-mgmt-resourcegraph==8.0.1
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>azure-keyvault-secrets==4.12.0
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>requests==2.34.2
+</span></code></pre></div>
+<p>Dev tools (pytest, checkov) stay out of it, or Azure installs them for no reason. On any machine I go the other way and build the venv from the file:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># macOS</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</span></code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c"># Windows (PowerShell)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">py</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+</span></code></pre></div>
+<p>Then the same two lines on both:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span><span class="k">function</span>/requirements.txt
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>pip<span class="w"> </span>install<span class="w"> </span>pytest<span class="w"> </span>checkov
+</span></code></pre></div>
+<p>Then I wondered how that file even gets to the function. I assumed Terraform handled it. Nope. Terraform builds the empty function app, like building a house. The code is the furniture, and it moves in with a separate deploy step:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">cd</span><span class="w"> </span><span class="k">function</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>func<span class="w"> </span>azure<span class="w"> </span>functionapp<span class="w"> </span>publish<span class="w"> </span>&lt;function-app-name&gt;
+</span></code></pre></div>
+<p>That zips the folder I'm in and sends it to Azure, and Azure installs <code>requirements.txt</code> during the build. The Microsoft docs show <code>function_app.py</code>, <code>host.json</code> and <code>requirements.txt</code> at the project root because they assume the repo is only the function. Mine also has Terraform, so the same layout goes one level down. (<a href="https://learn.microsoft.com/azure/azure-functions/functions-reference-python#folder-structure">folder structure</a>)</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>DSB-Capstones/
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>├── terraform/            # builds the house
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>└── function/             # the furniture, this is what gets deployed
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    ├── function_app.py
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    ├── host.json
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    ├── requirements.txt
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    └── tests/
+</span></code></pre></div>
+<p>I also wanted unit tests before deploying, which means splitting the code in two. The trigger (<code>function_app.py</code>) is a thin wrapper that runs on the timer and calls the logic. The logic is plain Python: "given a resource, is it public?" and "build the Discord message." I test the logic with <code>pytest</code> using fake resource data, no Azure needed. As for tests first or script first, I'm doing neither, really: write one small function like <code>is_public(resource)</code>, write 2 or 3 tests for it right away (public storage account, private one, one with no network setting), then move on. (<a href="https://learn.microsoft.com/azure/azure-functions/functions-reference-python">Python Functions guide</a>, <a href="https://realpython.com/pytest-python-testing/">Real Python: pytest</a>, <a href="https://docs.python.org/3/library/unittest.mock.html">unittest.mock</a>)</p>
+<h3 id="logging-aka-my-rabbit-hole">✨Logging✨ (aka my rabbit hole)<a class="headerlink" href="#logging-aka-my-rabbit-hole" title="Permanent link">&para;</a></h3>
+<h4 id="11-the-logging-rabbit-hole">11. The logging rabbit hole<a class="headerlink" href="#11-the-logging-rabbit-hole" title="Permanent link">&para;</a></h4>
+<p>While reading my pseudocode I asked myself, "how will a script know it made an API call to Azure?" Cue the rabbit hole. DuckDuckGo, a dev.to article about something totally different, the <a href="https://learn.microsoft.com/azure/developer/python/sdk/azure-sdk-logging">Azure SDK logging docs</a>, Google's AI answer, Python's <a href="https://docs.python.org/3/library/logging.html#handler-objects">handler docs</a>, and then I almost tried to use the Azure Monitor Ingestion library as my log handler. Turns out I already had the answer the whole time: App Insights.</p>
+<p>My code never sends logs anywhere itself. It just logs, and the platform handles delivery:</p>
+<ol>
+<li>My Python code runs in a Python worker process, next to the Functions host.</li>
+<li>The worker picks up every record from Python's normal <code>logging</code> and passes it to the host.</li>
+<li>The host sees the <code>APPLICATIONINSIGHTS_CONNECTION_STRING</code> app setting (the one Terraform set) and forwards the logs to App Insights.</li>
+<li>App Insights is workspace-based, so they land in the <code>AppTraces</code> table in my workspace.</li>
+</ol>
+<p>(<a href="https://learn.microsoft.com/azure/azure-functions/functions-monitoring">Monitor Azure Functions</a>, <a href="https://learn.microsoft.com/azure/azure-functions/functions-reference-python#logging-and-monitoring">Python logging in Functions</a>, <a href="https://learn.microsoft.com/azure/azure-functions/configure-monitoring#custom-application-logs">custom application logs</a>)</p>
+<p>That's why the Ingestion library was overkill. It's built for sending data into custom tables through a Data Collection Rule, which means a second pipeline, another role, and more Terraform, just to do what App Insights already does for free.</p>
+<p>The other thing I found in the rabbit hole was <code>logging_enable=True</code>, and I'm glad I didn't use it. It logs full request and response bodies, and my Key Vault response body <em>is</em> the Discord webhook. Auth headers get redacted by default, but bodies don't. So it stays off, and my rule for logging is: never log the webhook URL, secret values, or tokens. Resource names and status codes are fine.</p>
+<h4 id="12-the-helper-function">12. The helper function<a class="headerlink" href="#12-the-helper-function" title="Permanent link">&para;</a></h4>
+<p>My "log each API call" helper ended up tiny:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">log_each_api_call</span><span class="p">(</span><span class="n">service</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">action</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">resource</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"api_call service=</span><span class="si">%s</span><span class="s2"> action=</span><span class="si">%s</span><span class="s2"> resource=</span><span class="si">%s</span><span class="s2"> status=</span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>                 <span class="n">service</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">resource</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Where the four names come from.</strong> I made them up. No doc gives you <code>service</code>, <code>action</code>, <code>resource</code> and <code>status</code>. I picked them by asking one question: if someone looks into this later, what do they need to know? Which service, what action, on what thing, and did it work. I can add or remove names whenever I want.</p>
+<p><strong>What logging actually writes.</strong> Just one line of text. Logging has no idea what a "field" is. It takes my sentence and drops each value into the next <code>%s</code>, in order, like filling in blanks on a form. The <code>service=</code> parts are just words I typed. The output looks like this:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>api_call service=resourcegraph action=query resource=rg-inventory-mission status=ok
+</span></code></pre></div>
+<p>If you don't want to just take that on faith, test it locally. Three lines, no Azure:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"api_call service=</span><span class="si">%s</span><span class="s2"> action=</span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"storage"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>You'll see one line printed, with <code>storage</code> and <code>list</code> dropped into the blanks. That's exactly what App Insights gets. (<a href="https://docs.python.org/3/howto/logging.html#logging-variable-data">Logging HOWTO: logging variable data</a>)</p>
+<p>Why <code>%s</code> instead of an f-string? Python only fills in the blanks if the log actually gets written, so it skips the work when it doesn't. (<a href="https://docs.python.org/3/howto/logging.html#optimization">Python docs</a>)</p>
+<p><strong>How I get columns back in Sentinel.</strong> Sentinel doesn't split anything for me. The whole line lands in one column called <code>Message</code> in the <code>AppTraces</code> table (<a href="https://learn.microsoft.com/azure/azure-monitor/reference/tables/apptraces">AppTraces reference</a>). KQL's <a href="https://learn.microsoft.com/kusto/query/parse-operator"><code>parse</code></a> cuts it back into pieces, using the <code>service=</code>, <code>action=</code> labels as the cut marks:</p>
+<div class="language-kql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">AppTraces</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="p">|</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">Message</span><span class="w"> </span><span class="k">startswith</span><span class="w"> </span><span class="s">"api_call"</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">|</span><span class="w"> </span><span class="k">parse</span><span class="w"> </span><span class="n">Message</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="p">*</span><span class="w"> </span><span class="s">"service="</span><span class="w"> </span><span class="n">service</span><span class="w"> </span><span class="s">" action="</span><span class="w"> </span><span class="n">action</span><span class="w"> </span><span class="s">" resource="</span><span class="w"> </span><span class="n">resource</span><span class="w"> </span><span class="s">" status="</span><span class="w"> </span><span class="n">status</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="p">|</span><span class="w"> </span><span class="k">project</span><span class="w"> </span><span class="n">TimeGenerated</span><span class="p">,</span><span class="w"> </span><span class="n">service</span><span class="p">,</span><span class="w"> </span><span class="n">action</span><span class="p">,</span><span class="w"> </span><span class="n">resource</span><span class="p">,</span><span class="w"> </span><span class="n">status</span>
+</span></code></pre></div>
+<p>Without <code>parse</code>, I'd just see the sentence. With it, I get four columns.</p>
+<p>(There's a fancier way to send real fields, <code>extra={...}</code>, but Microsoft only documents it for the <a href="https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-add-modify#modify-telemetry">OpenTelemetry setup</a>, not the default one I'm using. That's a "later" upgrade.)</p>
+<p><strong>Logging doesn't catch anything by itself.</strong> It only writes when I tell it to. My helper doesn't "see" the API call. I call it myself, on the line right after each API call, and hand it the details.</p>
+<p>So it only logs the spots where I put that line.</p>
+<h3 id="resources">Resources<a class="headerlink" href="#resources" title="Permanent link">&para;</a></h3>
+<ol>
+<li>https://pypi.org/project/azure-identity/1.27.1/</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/app-service/overview-managed-identity?tabs=portal%2Cpython#connect-to-azure-services-in-app-code">Connect to Azure services in app code</a></li>
+<li><a href="https://learn.microsoft.com/en-us/python/api/azure-identity/azure.identity.managedidentitycredential?view=azure-python#examples">ManagedIdentityCredential Class example</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/developer/python/sdk/authentication/credential-chains?tabs=dac#defaultazurecredential-overview">Credential chains in the Azure Identity library for Python</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/developer/python/sdk/authentication/local-development-service-principal?tabs=azure-portal%2Cwindows#authenticate-to-azure-services-from-your-app">Authenticate to Azure services from your app</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-python?pivots=python-mode-decorators#folder-structure-1">Azure Functions developer reference guide for Python apps folder structure</a></li>
+<li>https://pypi.org/project/requests/</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-functions/functions-monitoring">Monitor executions in Azure Functions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/developer/python/sdk/azure-sdk-logging">Configure logging in the Azure libraries for Python</a></li>
+<li><a href="https://docs.python.org/3/howto/logging.html#optimization">Logging Optimization</a></li>
+<li><a href="https://learn.microsoft.com/azure/role-based-access-control/resource-provider-operations">Azure resource provider operations</a></li>
+<li><a href="https://learn.microsoft.com/azure/key-vault/general/network-security">Key Vault network security</a></li>
+<li><a href="https://learn.microsoft.com/azure/private-link/availability">Azure Private Link availability</a></li>
+<li><a href="https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-add-modify#modify-telemetry">Add and modify OpenTelemetry (Python log attributes)</a></li>
+<li><a href="https://docs.python.org/3/howto/logging.html#logging-variable-data">Logging HOWTO: logging variable data</a></li>
+<li><a href="https://learn.microsoft.com/azure/azure-monitor/reference/tables/apptraces">AppTraces table reference</a></li>
+<li><a href="https://learn.microsoft.com/kusto/query/parse-operator">KQL parse operator</a></li>
+<li><a href="https://learn.microsoft.com/azure/governance/resource-graph/first-query-python">Resource Graph Python quickstart</a></li>
+<li><a href="https://learn.microsoft.com/azure/governance/resource-graph/overview#permissions-in-azure-resource-graph">Resource Graph permissions</a></li>
+</ol>
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../build_your_own_git/" class="md-footer__link md-footer__link--prev" aria-label="Previous: CodeCrafters Build your own Git">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                CodeCrafters Build your own Git
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../build_your_own_shell/" class="md-footer__link md-footer__link--next" aria-label="Next: CodeCrafters Build your own Shell (On Hold)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                CodeCrafters Build your own Shell (On Hold)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.youtube.com/@ArtistUniverseUntouched" target="_blank" rel="noopener" title="www.youtube.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "header.autohide", "announce.dismiss", "navigation.footer", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.path", "navigation.tracking", "search.highlight", "search.share", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/universe.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+    
+  </body>
+</html>
