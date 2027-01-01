@@ -95,7 +95,7 @@ html{font-size:110%}
 .md-container:has(.band) .md-typeset{font-size:1.08rem}
 .md-container:has(.band) .md-typeset h2{font-size:1.9rem}.md-container:has(.band) .md-typeset h3{font-size:1.38rem}.md-container:has(.band) .md-typeset h4{font-size:1.18rem}
 .md-container:has(.band) .md-typeset :is(table:not([class]),.admonition,details,.tabbed-labels>label){font-size:.96rem}
-.md-container:has(.band) .md-content__inner>h1+h2,.md-container:has(.band) .md-content__inner>h2:first-child{margin-top:.6em}
+.md-container:has(.band) .md-content__inner>h1+h2,.md-container:has(.band) .md-content__inner>h2:first-child,.md-container:has(.band) .md-content__inner>#__skip+h2{margin-top:.6em}
 .md-container:has(.band) .md-nav--secondary{font-size:.84rem}.md-container:has(.band) .md-nav--secondary .md-nav{font-size:.94em}
 }
 @media(min-width:60em){.md-container:has(.band) .md-sidebar--secondary{width:14.5rem}.md-container:has(.band) .md-sidebar--secondary .md-sidebar__inner{padding-right:.4rem}}
