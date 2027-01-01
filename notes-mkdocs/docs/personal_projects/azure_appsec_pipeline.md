@@ -1,3 +1,12 @@
+---
+template: project.html
+planet: azure
+heading: Azure AppSec Pipeline
+tagline: Connecting the pipeline that ships the code to the SIEM that watches it run.
+hide:
+  - navigation
+---
+
 ## Why I Built This
 
 Most companies have CI/CD pipelines and a SIEM, but those two things don't talk to each other. The pipeline knows what got deployed and whether it passed a scan. The SIEM knows something weird happened at runtime. Neither one has the other's context. That gap is what this project tries to close.
@@ -29,6 +38,7 @@ Plain text logs are stored but not easily queryable. Structured JSON means every
 
 **Why Flask over FastAPI or Django?**
 Tool selection framework to match complexity to the problem:
+
 1. What does the app need to do?
 2. What's the simplest tool that solves it?
 3. Does the tool's complexity match the problem's complexity?
@@ -89,6 +99,7 @@ You can create nested subfolders in one command using brace expansion:
 The shell expands the braces before `mkdir` ever runs.
 
 **Module structure, every module has three files:**
+
 - `main.tf`, what gets built
 - `variables.tf`, what the module accepts as inputs (how you make it reusable)
 - `outputs.tf`, what the module exposes after it runs, so other modules can reference it

@@ -1,4 +1,10 @@
 ---
+template: project.html
+planet: pink
+heading: CodeCrafters Build your own Shell
+tagline: Building a shell in Python, one stage at a time.
+hide:
+  - navigation
 tags:
   - Python
 ---
